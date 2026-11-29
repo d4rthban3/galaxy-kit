@@ -8,14 +8,36 @@
 <link rel="stylesheet" href="store.css">
 </head>
 <body>
-<header class="top"><span class="mark" aria-hidden="true"></span><span class="brand">d4rthban3</span>
-<button id="mode" type="button" aria-label="Switch light or dark">Light / dark</button></header>
 <main>
-<section class="hero">
-<h1>D4RTH Galaxy Kit</h1>
-<p class="by">by d4rthban3</p>
+<section class="sky" aria-label="D4RTH Galaxy Kit">
+<div class="bar"><p class="logo">D4RTH<small>GALAXY by d4rthban3</small></p>
+<nav aria-label="On this page"><a href="#demo">Demo video</a><a class="hot" href="#buy">Prices</a></nav></div>
+<div class="deck">
+<div class="title"><h1>D4RTH Galaxy Kit</h1><p class="by">by d4rthban3</p></div>
+<div class="map">
+<div class="stage" id="stage" role="group" aria-label="Look-alike star map with made-up demo coins. Choose a planet to see its demo card."></div>
+<button id="move" type="button">Pause</button>
+</div>
+<div class="card" id="card" hidden>
+<button id="shut" type="button" aria-label="Close the demo card">&times;</button>
+<p class="sym" id="c-sym"></p><p class="nick" id="c-name"></p>
+<dl><div><dt>Market cap</dt><dd id="c-cap"></dd></div><div><dt>Price</dt><dd id="c-price"></dd></div><div><dt>24h volume</dt><dd id="c-vol"></dd></div></dl>
+<p class="note">Demo data. All names and numbers are made up.</p>
+</div>
+<div class="intro">
 <p class="lead">A visualisation that draws the coins you enter as a star with planets on orbit rings, in one HTML file with a settings block for your own names, numbers and colours.</p>
 <p><a class="btn" href="#buy">See prices</a> <a class="ghost" href="#look">See the screenshots</a></p>
+<p class="note">Tap a planet for its demo card. This map is a look-alike made for this page, not the Kit. All coins on it are made up.</p>
+</div>
+</div>
+</section>
+<div id="store">
+<div class="top"><span class="mark" aria-hidden="true"></span><span class="brand">d4rthban3</span>
+<button id="mode" type="button" aria-label="Switch light or dark">Light / dark</button></div>
+<section id="demo" aria-labelledby="h-demo">
+<h2 id="h-demo">Demo video</h2>
+<p class="muted">A short screen recording of the Kit with demo data. It has no sound.</p>
+<video controls muted playsinline preload="none" poster="demo/poster.jpg" width="1280" height="720" src="demo/galaxy-demo.mp4" aria-label="Screen recording of the D4RTH Galaxy Kit with demo data"></video>
 </section>
 <section id="get" aria-labelledby="h-get">
 <h2 id="h-get">What you get</h2>
@@ -33,12 +55,12 @@
 <h2 id="h-look">What it looks like</h2>
 <p class="muted">These are screenshots of the Kit, not a live copy. All names and numbers in them are demo data and are made up.</p>
 <div class="wide">
-<figure><img src="img/star-orbit-desktop.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a desktop screen: a glowing central star with six small planets on orbit rings and a detail panel with demo data" loading="lazy" width="1440" height="900"><figcaption>Screenshot, desktop: one planet's orbit and its detail panel. Demo data.</figcaption></figure>
-<figure><img src="img/star-map-desktop.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a desktop screen: the central star with many planets on four tilted orbit rings and a detail panel with demo data" loading="lazy" width="800" height="600"><figcaption>Screenshot, desktop: the full map of planets on orbit rings. Demo data.</figcaption></figure>
+<figure><img src="img/star-orbit-desktop.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a desktop screen: one planet's own orbit with eight smaller planets and a detail panel with demo data" loading="lazy" width="1440" height="900"><figcaption>Screenshot, desktop: one planet's orbit and its detail panel. Demo data.</figcaption></figure>
+<figure><img src="img/star-map-desktop.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a desktop screen: the central star with many planets on four tilted orbit rings and a detail panel with demo data" loading="lazy" width="1440" height="900"><figcaption>Screenshot, desktop: the full map of planets on orbit rings. Demo data.</figcaption></figure>
 </div>
 <div class="tall">
-<figure><img src="img/phone-star-orbit.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a phone screen: the central star and planets on orbit rings with a menu button" loading="lazy" width="390" height="844"><figcaption>Screenshot, phone: the map. Demo data.</figcaption></figure>
-<figure><img src="img/phone-star-map.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a phone screen: the central star and planets on orbit rings with a key button and a sliders bar" loading="lazy" width="468" height="1012"><figcaption>Screenshot, phone: the map with the sliders bar. Demo data.</figcaption></figure>
+<figure><img src="img/phone-star-map.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a phone screen: the central star and planets on orbit rings, closed token details, a demo data line and a sliders bar" loading="lazy" width="780" height="1688"><figcaption>Screenshot, phone: the full map. Demo data.</figcaption></figure>
+<figure><img src="img/phone-star-orbit.jpg" alt="Screenshot of the D4RTH Galaxy Kit on a phone screen: the map zoomed in on its inner planets, with closed token details, a demo data line and a sliders bar" loading="lazy" width="780" height="1688"><figcaption>Screenshot, phone: the map zoomed in. Demo data.</figcaption></figure>
 </div>
 </section>
 <section id="buy" aria-labelledby="h-buy">
@@ -100,6 +122,7 @@
 <h2 id="h-contact">Contact</h2>
 <p>Support: <a href="mailto:d4rthban3.dev@gmail.com">d4rthban3.dev@gmail.com</a> (setup questions only; no custom changes). Sold by d4rthban3.</p>
 </section>
+</div>
 </main>
 <footer>&copy; 2026 d4rthban3. All rights reserved.</footer>
 <script>
@@ -108,6 +131,79 @@ function mode(t){r.setAttribute("data-mode",t);try{localStorage.setItem("mode",t
 var q=/[?&]mode=(light|dark)/.exec(location.search),s=null;try{s=localStorage.getItem("mode")}catch(e){}
 mode(q?q[1]:(s||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")));
 document.getElementById("mode").onclick=function(){mode(r.getAttribute("data-mode")==="dark"?"light":"dark")};
+})();
+</script>
+<script>
+(function () {
+  // Look-alike map written for this page: flat rings, one shared slow turn, made-up coins.
+  var coins = [
+    ['VELA', 'Vela Core', 0, 0, '#ffa024', 62, '$7.40M', '$0.74', '$310K'],
+    ['PIP', 'Pipkin', 1, 20, '#7fd1e8', 24, '$910K', '$0.091', '$44K'],
+    ['MOTH', 'Moth Lamp', 1, 140, '#c58be0', 20, '$620K', '$0.062', '$31K'],
+    ['KELP', 'Kelp Field', 1, 260, '#6fcf8a', 26, '$1.10M', '$0.110', '$58K'],
+    ['DUNE', 'Dune Sail', 2, 75, '#f2c14e', 22, '$480K', '$0.048', '$19K'],
+    ['OPAL', 'Opal Tide', 2, 165, '#e8eef4', 18, '$350K', '$0.035', '$12K'],
+    ['TANG', 'Tang Peel', 2, 250, '#ff7a45', 25, '$760K', '$0.076', '$27K'],
+    ['WISP', 'Wisp', 2, 345, '#8c9cf0', 17, '$290K', '$0.029', '$9K'],
+    ['LUMA', 'Luma Bay', 3, 40, '#ef6f8e', 16, '$210K', '$0.021', '$7K'],
+    ['FIG', 'Fig Moon', 3, 118, '#b8d65c', 14, '$160K', '$0.016', '$5K'],
+    ['ROOK', 'Rook', 3, 215, '#9aa7b0', 15, '$180K', '$0.018', '$6K'],
+    ['BRIO', 'Brio', 3, 305, '#41c7b4', 18, '$240K', '$0.024', '$8K']
+  ];
+  var radius = [0, 18, 30.5, 43];
+  var stage = document.getElementById('stage'), card = document.getElementById('card'),
+      move = document.getElementById('move'), still = matchMedia('(prefers-reduced-motion: reduce)'),
+      wide = matchMedia('(min-width: 900px)');
+  var turn = 0, last = 0, paused = still.matches, held = false, chosen = null, frame = 0;
+  radius.slice(1).forEach(function (r) {
+    var ring = document.createElement('span');
+    ring.className = 'ring'; ring.style.width = ring.style.height = 2 * r + '%';
+    stage.appendChild(ring);
+  });
+  var dots = coins.map(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = c[2] ? 'orb' : 'orb sun';
+    b.style.setProperty('--c', c[4]); b.style.setProperty('--d', c[5]);
+    b.setAttribute('aria-label', c[0] + ', demo coin'); b.setAttribute('aria-pressed', 'false');
+    b.appendChild(document.createElement('i'));
+    b.appendChild(document.createElement('span')).textContent = c[0];
+    b.addEventListener('click', function () { show(c, b); });
+    stage.appendChild(b); return b;
+  });
+  function place() {
+    coins.forEach(function (c, i) {
+      var a = (c[3] + turn) * Math.PI / 180;
+      dots[i].style.left = 50 + radius[c[2]] * Math.cos(a) + '%';
+      dots[i].style.top = 50 + radius[c[2]] * Math.sin(a) + '%';
+    });
+  }
+  function tick(t) {
+    if (last) turn = (turn + (t - last) * 0.003) % 360;
+    last = t; place(); frame = requestAnimationFrame(tick);
+  }
+  function run() {
+    cancelAnimationFrame(frame); last = 0;
+    if (!paused && !held) frame = requestAnimationFrame(tick);
+    move.textContent = paused ? 'Play' : 'Pause';
+  }
+  function show(c, b) {
+    chosen = b;
+    dots.forEach(function (d) { d.setAttribute('aria-pressed', String(d === b)); });
+    ['sym', 'name', 'cap', 'price', 'vol'].forEach(function (k, i) {
+      document.getElementById('c-' + k).textContent = c[[0, 1, 6, 7, 8][i]];
+    });
+    card.hidden = false;
+  }
+  function hold(on) { return function (e) { if (e.target !== stage && e.target.closest('.orb')) { held = on; run(); } }; }
+  stage.addEventListener('pointerover', hold(true)); stage.addEventListener('pointerout', hold(false));
+  stage.addEventListener('focusin', hold(true)); stage.addEventListener('focusout', hold(false));
+  move.addEventListener('click', function () { paused = !paused; held = false; run(); });
+  document.getElementById('shut').addEventListener('click', function () {
+    card.hidden = true; if (chosen) { chosen.setAttribute('aria-pressed', 'false'); chosen.focus({ preventScroll: true }); }
+  });
+  still.addEventListener('change', function () { paused = still.matches; run(); });
+  place(); run();
+  if (wide.matches) show(coins[0], dots[0]);
 })();
 </script>
 </body>
